@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أعمالي ومشاريعي | تامر ربيع - Mr. Rabie</title>
+    <meta name="description" content="اكتشف مشاريع Mr. Rabie: قناة English Learning Hub، اختبار تحديد المستوى، ومشروع My Passion للتصوير الفوتوغرافي">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --primary-dark: #3730a3;
+            --secondary-color: #fbbf24;
+            --secondary-dark: #f59e0b;
+            --text-color: #333;
+            --text-light: #6b7280;
+            --bg-color: #f0f9ff;
+            --white: #ffffff;
+            --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 25px 60px rgba(0, 0, 0, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background: var(--bg-color);
+            min-height: 100vh;
+            color: var(--text-color);
+        }
+        
+        /* Language Switcher */
+        .lang-switcher {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid var(--secondary-color);
+        }
+        
+        .lang-switcher:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .lang-switcher .lang-icon {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+        
+        .lang-switcher .lang-text {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+        
+        .projects-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 120px 20px 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .projects-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.15) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .projects-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+            font-weight: 900;
+        }
+        
+        .projects-hero .subtitle {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            position: relative;
+            z-index: 2;
+            margin-bottom: 20px;
+        }
+        
+        .projects-hero .description {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+            opacity: 0.95;
+        }
+        
+        .projects-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+        
+        .project-card {
+            background: var(--white);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s;
+            position: relative;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .project-header {
+            padding: 50px 40px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-header.youtube {
+            background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+        }
+        
+        .project-header.test {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        
+        .project-header.photography {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+        
+        .project-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--white);
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .project-header h2 {
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        
+        .project-header .project-name-en {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .project-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.25);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #10b981;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .project-body {
+            padding: 40px;
+        }
+        
+        .project-body p {
+            color: var(--text-light);
+            line-height: 1.9;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .features-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f3f4f6;
+            color: #4b5563;
+        }
+        
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .features-list li i {
+            color: #10b981;
+            font-size: 1.1rem;
+            margin-top: 5px;
+        }
+        
+        .project-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-item {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .stat-item .number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .stat-item .label {
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+        
+        .project-cta {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .project-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 16px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            text-align: center;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Cairo', sans-serif;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .project-btn.youtube {
+            background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+            color: var(--white);
+        }
+        
+        .project-btn.youtube:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .project-btn.test {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: var(--white);
+        }
+        
+        .project-btn.test:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .project-btn.photography {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: var(--white);
+        }
+        
+        .project-btn.photography:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .project-btn.outline {
+            background: transparent;
+            border: 2px solid #e5e7eb;
+            color: var(--text-light);
+        }
+        
+        .project-btn.outline:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .collection-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            color: #92400e;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .journey-section {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 60px;
+            box-shadow: var(--shadow-md);
+            margin-top: 80px;
+        }
+        
+        .journey-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+            font-weight: 800;
+        }
+        
+        .journey-section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        .journey-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .journey-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--bg-light);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        
+        .journey-item:hover {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            transform: translateY(-5px);
+        }
+        
+        .journey-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0 auto 20px;
+        }
+        
+        .journey-item h3 {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .journey-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .projects-cta {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            border-radius: 30px;
+            padding: 80px 40px;
+            text-align: center;
+            color: var(--white);
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .projects-cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.1) 0%, transparent 70%);
+            animation: rotate 25s linear infinite;
+        }
+        
+        .projects-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+            font-weight: 800;
+        }
+        
+        .projects-cta p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .btn {
+            padding: 16px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.15rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--white);
+            transform: translateY(-5px);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 30px 20px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 968px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .projects-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .journey-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .project-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .journey-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-cta {
+                flex-direction: column;
+            }
+            
+            .project-btn {
+                width: 100%;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 350px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="lang-switcher" onclick="toggleLanguage()">
+        <i class="fas fa-language lang-icon"></i>
+        <span class="lang-text" id="langText">EN</span>
+    </div>
+    
+    <section class="projects-hero">
+        <h1 data-ar="أعمالي ومشاريعي" data-en="My Works & Projects">أعمالي ومشاريعي</h1>
+        <p class="subtitle" data-ar="رحلتي في صناعة المحتوى التعليمي والإبداعي" data-en="My journey in creating educational and creative content">رحلتي في صناعة المحتوى التعليمي والإبداعي</p>
+        <p class="description" data-ar="من خلال هذه المشاريع، أسعى لجعل تعلم اللغة الإنجليزية متاحاً وممتعاً لكل طالب، ومشاركة شغفي بالتصوير الفوتوغرافي مع العالم." data-en="Through these projects, I strive to make learning English accessible and enjoyable for every student, and share my passion for photography with the world.">من خلال هذه المشاريع، أسعى لجعل تعلم اللغة الإنجليزية متاحاً وممتعاً لكل طالب، ومشاركة شغفي بالتصوير الفوتوغرافي مع العالم.</p>
+    </section>
+    
+    <div class="projects-container">
+        <div class="projects-grid">
+            <!-- Project 1: YouTube Channel -->
+            <div class="project-card">
+                <div class="project-header youtube">
+                    <div class="project-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <h2 data-ar="English Learning Hub" data-en="English Learning Hub">English Learning Hub</h2>
+                    <span class="project-status">
+                        <span class="status-dot"></span>
+                        <span data-ar="نشط الآن" data-en="Active Now">نشط الآن</span>
+                    </span>
+                </div>
+                <div class="project-body">
+                    <p data-ar="قناة تعليمية شاملة لشرح منهج المرحلة الإعدادية بطريقة عصرية وممتعة. أستخدم فيها أساليب تعليمية حديثة تجعل الطالب يفهم ويستمتع في نفس الوقت." data-en="A comprehensive educational channel explaining the middle school curriculum in a modern and enjoyable way. I use modern teaching methods that help students understand and enjoy at the same time.">قناة تعليمية شاملة لشرح منهج المرحلة الإعدادية بطريقة عصرية وممتعة. أستخدم فيها أساليب تعليمية حديثة تجعل الطالب يفهم ويستمتع في نفس الوقت.</p>
+                    
+                    <div class="project-stats">
+                        <div class="stat-item">
+                            <div class="number">+100</div>
+                            <div class="label" data-ar="فيديو تعليمي" data-en="Educational Videos">فيديو تعليمي</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">+10K</div>
+                            <div class="label" data-ar="مشترك" data-en="Subscribers">مشترك</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">+500K</div>
+                            <div class="label" data-ar="مشاهدة" data-en="Views">مشاهدة</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">4.9⭐</div>
+                            <div class="label" data-ar="تقييم القناة" data-en="Channel Rating">تقييم القناة</div>
+                        </div>
+                    </div>
+                    
+                    <ul class="features-list">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-ar="شرح كامل لمنهج المرحلة الإعدادية (صفوف أول، ثاني، ثالث)" data-en="Complete explanation of middle school curriculum (Grades 7, 8, 9)">شرح كامل لمنهج المرحلة الإعدادية (صفوف أول، ثاني، ثالث)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-ar="فيديوهات قصيرة ومركزة (10-15 دقيقة)" data-en="Short and focused videos (10-15 minutes)">فيديوهات قصيرة ومركزة (10-15 دقيقة)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-ar="تمارين وحلول نموذجية بعد كل شرح" data-en="Exercises and model solutions after each explanation">تمارين وحلول نموذجية بعد كل شرح</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-ar="مراجعات نهائية قبل الامتحانات" data-en="Final reviews before exams">مراجعات نهائية قبل الامتحانات</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-ar="نصائح لتحسين مهارات التحدث والاستماع" data-en="Tips to improve speaking and listening skills">نصائح لتحسين مهارات التحدث والاستماع</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="project-cta">
+                        <a href="https://www.youtube.com/@YourChannel" target="_blank" class="project-btn youtube" data-ar="زيارة القناة" data-en="Visit Channel">
+                            <i class="fab fa-youtube"></i>
+                            زيارة القناة
+                        </a>
+                        <a href="#subscribe" class="project-btn outline" data-ar="اشترك الآن" data-en="Subscribe Now">
+                            <i class="fas fa-bell"></i>
+                            اشترك الآن
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 2: Level Test -->
+            <div class="project-card">
+                <div class="project-header test">
+                    <div class="project-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h2 data-ar="اختبار تحديد المستوى" data-en="Level Assessment Test">اختبار تحديد المستوى</h2>
+                    <span class="project-status">
+                        <span class="status-dot"></span>
+                        <span data-ar="متاح مجاناً" data-en="Available for Free">متاح مجاناً</span>
+                    </span>
+                </div>
+                <div class="project-body">
+                    <p data-ar="اختبار شامل ومجاني يعطي فكرة دقيقة عن مستوى المتعلم الحالي في اللغة الإنجليزية. بعد الاختبار، ستحصل على تقرير مفصل مع توصيات مخصصة لتطوير مستواك." data-en="A comprehensive and free test that gives an accurate idea of the learner's current level in English. After the test, you'll receive a detailed report with personalized recommendations to improve your level.">اختبار شامل ومجاني يعطي فكرة دقيقة عن مستوى المتعلم الحالي في اللغة الإنجليزية. بعد الاختبار، ستحصل على تقرير مفصل مع توصيات مخصصة لتطوير مستواك.</p>
+                    
+                    <div class="project-stats">
+                        <div class="stat-item">
+                            <div class="number">50</div>
+                            <div class="label" data-ar="سؤال متنوع" data-en="Diverse Questions">سؤال متنوع</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">30</div>
+                            <div class="label" data-ar="دقيقة" data-en="Minutes">دقيقة</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">6</div>
+                            <div class="label" data-ar="مستويات" data-en="Levels">مستويات</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">100%</div>
+                            <div class="label" data-ar="مجاني" data-en="Free">مجاني</div>
+                        </div>
+                    </div>
+                    
+                    <ul class="features-list">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-ar="أسئلة في القواعد (Grammar) والمفردات (Vocabulary)" data-en="Questions in Grammar and Vocabulary">أسئلة في القواعد (Grammar) والمفردات (Vocabulary)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-ar="اختبار فهم القراءة (Reading Comprehension)" data-en="Reading Comprehension Test">اختبار فهم القراءة (Reading Comprehension)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-ar="تقرير فوري مع نسبة مئوية دقيقة" data-en="Instant report with accurate percentage">تقرير فوري مع نسبة مئوية دقيقة</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-ar="توصيات مخصصة حسب مستواك الحالي" data-en="Personalized recommendations based on your current level">توصيات مخصصة حسب مستواك الحالي</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-ar="إمكانية إعادة الاختبار بعد شهر لقياس التقدم" data-en="Ability to retake the test after a month to measure progress">إمكانية إعادة الاختبار بعد شهر لقياس التقدم</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="project-cta">
+                        <a href="test.html" class="project-btn test" data-ar="ابدأ التحدي الآن" data-en="Start Challenge Now">
+                            <i class="fas fa-play"></i>
+                            ابدأ التحدي الآن
+                        </a>
+                        <a href="#how-it-works" class="project-btn outline" data-ar="كيف يعمل؟" data-en="How It Works?">
+                            <i class="fas fa-info-circle"></i>
+                            كيف يعمل؟
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 3: My Passion - Photography -->
+            <div class="project-card">
+                <div class="project-header photography">
+                    <div class="project-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h2 data-ar="شغفي" data-en="My Passion">شغفي</h2>
+                    <p class="project-name-en" data-ar="My Passion - Photography" data-en="My Passion - Photography">My Passion - Photography</p>
+                    <span class="project-status">
+                        <span class="status-dot"></span>
+                        <span data-ar="متاح الآن" data-en="Available Now">متاح الآن</span>
+                    </span>
+                </div>
+                <div class="project-body">
+                    <p data-ar="مشروع شخصي أشارككم من خلاله شغفي بالتصوير الفوتوغرافي. أوثق جمال مصر، شوارعها، ناسها، ولحظاتها الساحرة من خلال عدسة كاميرتي. كل صورة تحكي قصة، وكل مجموعة تأخذكم في رحلة بصرية فريدة." data-en="A personal project through which I share my passion for photography. I document Egypt's beauty, its streets, people, and enchanting moments through my camera lens. Every photo tells a story, and every collection takes you on a unique visual journey.">مشروع شخصي أشارككم من خلاله شغفي بالتصوير الفوتوغرافي. أوثق جمال مصر، شوارعها، ناسها، ولحظاتها الساحرة من خلال عدسة كاميرتي. كل صورة تحكي قصة، وكل مجموعة تأخذكم في رحلة بصرية فريدة.</p>
+                    
+                    <div class="collection-badge">
+                        <i class="fas fa-images"></i>
+                        <span data-ar="المجموعة الأولى: Good Morning Cairo ☀️" data-en="First Collection: Good Morning Cairo ☀️">المجموعة الأولى: Good Morning Cairo ☀️</span>
+                    </div>
+                    
+                    <div class="project-stats">
+                        <div class="stat-item">
+                            <div class="number">📸</div>
+                            <div class="label" data-ar="صور احترافية" data-en="Professional Photos">صور احترافية</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">🌅</div>
+                            <div class="label" data-ar="شروق القاهرة" data-en="Cairo Sunrise">شروق القاهرة</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">🏙️</div>
+                            <div class="label" data-ar="شوارع المدينة" data-en="City Streets">شوارع المدينة</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">✨</div>
+                            <div class="label" data-ar="لحظات فريدة" data-en="Unique Moments">لحظات فريدة</div>
+                        </div>
+                    </div>
+                    
+                    <ul class="features-list">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-ar="مجموعة 'Good Morning Cairo': توثيق جمال القاهرة في الصباح الباكر" data-en="'Good Morning Cairo' collection: Documenting Cairo's beauty in the early morning">مجموعة "Good Morning Cairo": توثيق جمال القاهرة في الصباح الباكر</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-ar="صور للشوارع التاريخية والمعالم الحديثة" data-en="Photos of historic streets and modern landmarks">صور للشوارع التاريخية والمعالم الحديثة</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-ar="لحظات حقيقية من حياة الناس اليومية" data-en="Real moments from people's daily lives">لحظات حقيقية من حياة الناس اليومية</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-ar="مجموعات جديدة قريباً من مدن مصرية أخرى" data-en="New collections coming soon from other Egyptian cities">مجموعات جديدة قريباً من مدن مصرية أخرى</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-ar="صور متاحة للبيع كمطبوعات فنية قريباً" data-en="Photos available for sale as fine art prints soon">صور متاحة للبيع كمطبوعات فنية قريباً</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="project-cta">
+                        <a href="https://www.instagram.com/tamer50523" target="_blank" class="project-btn photography" data-ar="تابع المجموعة على Instagram" data-en="Follow Collection on Instagram">
+                            <i class="fab fa-instagram"></i>
+                            تابع المجموعة على Instagram
+                        </a>
+                        <a href="#gallery" class="project-btn outline" data-ar="شاهد المعرض" data-en="View Gallery">
+                            <i class="fas fa-images"></i>
+                            شاهد المعرض
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <section class="journey-section">
+            <h2 data-ar="رحلتي في صناعة المحتوى" data-en="My Content Creation Journey">رحلتي في صناعة المحتوى</h2>
+            <div class="journey-grid">
+                <div class="journey-item">
+                    <div class="journey-number">1</div>
+                    <h3 data-ar="الفكرة" data-en="The Idea">الفكرة</h3>
+                    <p data-ar="بدأت بسؤال بسيط: كيف أجعل اللغة الإنجليزية ممتعة للطلاب؟" data-en="It started with a simple question: How can I make English enjoyable for students?">بدأت بسؤال بسيط: كيف أجعل اللغة الإنجليزية ممتعة للطلاب؟</p>
+                </div>
+                
+                <div class="journey-item">
+                    <div class="journey-number">2</div>
+                    <h3 data-ar="التجربة" data-en="Experimentation">التجربة</h3>
+                    <p data-ar="جربت أساليب تعليمية مختلفة مع طلابي حتى وجدت الطريقة المثلى" data-en="I tried different teaching methods with my students until I found the optimal approach">جربت أساليب تعليمية مختلفة مع طلابي حتى وجدت الطريقة المثلى</p>
+                </div>
+                
+                <div class="journey-item">
+                    <div class="journey-number">3</div>
+                    <h3 data-ar="الإطلاق" data-en="Launch">الإطلاق</h3>
+                    <p data-ar="أطلقت قناة YouTube وبدأت في إنشاء محتوى تعليمي مجاني للجميع" data-en="I launched a YouTube channel and started creating free educational content for everyone">أطلقت قناة YouTube وبدأت في إنشاء محتوى تعليمي مجاني للجميع</p>
+                </div>
+                
+                <div class="journey-item">
+                    <div class="journey-number">4</div>
+                    <h3 data-ar="التوسع" data-en="Expansion">التوسع</h3>
+                    <p data-ar="أضيف مشاريع جديدة: اختبارات، مدونة، ومشروع My Passion للتصوير" data-en="I add new projects: tests, blog, and My Passion photography project">أضيف مشاريع جديدة: اختبارات، مدونة، ومشروع My Passion للتصوير</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="projects-cta">
+            <h2 data-ar="هل تريد أن تكون جزءاً من هذه الرحلة؟" data-en="Do you want to be part of this journey?">هل تريد أن تكون جزءاً من هذه الرحلة؟</h2>
+            <p data-ar="انضم إلى آلاف الطلاب والمتابعين الذين يستمتعون بمحتوى Mr. Rabie يومياً" data-en="Join thousands of students and followers who enjoy Mr. Rabie's content daily">انضم إلى آلاف الطلاب والمتابعين الذين يستمتعون بمحتوى Mr. Rabie يومياً</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn btn-secondary" data-ar="تواصل معي الآن" data-en="Contact Me Now">
+                    <i class="fas fa-paper-plane"></i>
+                    تواصل معي الآن
+                </a>
+                <a href="index.html" class="btn btn-outline" data-ar="العودة للرئيسية" data-en="Back to Home">
+                    <i class="fas fa-home"></i>
+                    العودة للرئيسية
+                </a>
+            </div>
+        </section>
+    </div>
+    
+    <footer class="footer">
+        <p data-ar="© 2026 <a href='index.html'>Mr. Rabie</a> - جميع الحقوق محفوظة | تم التصميم بـ ❤️ في أسوان" data-en="© 2026 <a href='index.html'>Mr. Rabie</a> - All Rights Reserved | Designed with ❤️ in Aswan">© 2026 <a href="index.html">Mr. Rabie</a> - جميع الحقوق محفوظة | تم التصميم بـ ❤️ في أسوان</p>
+    </footer>
+    
+    <script>
+        // Language Toggle Function
+        let currentLang = localStorage.getItem('lang') || 'ar';
+        
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('lang', currentLang);
+            applyLanguage();
+        }
+        
+        function applyLanguage() {
+            const htmlRoot = document.getElementById('htmlRoot');
+            const langText = document.getElementById('langText');
+            
+            if (currentLang === 'en') {
+                htmlRoot.setAttribute('lang', 'en');
+                htmlRoot.setAttribute('dir', 'ltr');
+                langText.textContent = 'عربي';
+            } else {
+                htmlRoot.setAttribute('lang', 'ar');
+                htmlRoot.setAttribute('dir', 'rtl');
+                langText.textContent = 'EN';
+            }
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-ar]').forEach(element => {
+                const text = element.getAttribute(`data-${currentLang}`);
+                if (text) {
+                    element.innerHTML = text;
+                }
+            });
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                // Show coming soon message for placeholder links
+                if (targetId === '#subscribe' || targetId === '#how-it-works' || targetId === '#gallery') {
+                    const message = currentLang === 'ar' 
+                        ? 'هذه الميزة قيد التطوير! 🔧\nستكون متاحة قريباً.'
+                        : 'This feature is under development! 🔧\nIt will be available soon.';
+                    alert(message);
+                }
+            });
+        });
+        
+        // Initialize language on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            applyLanguage();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عنّي | تامر ربيع - Mr. Rabie</title>
+    <meta name="description" content="تعرف على تامر ربيع - معلم لغة إنجليزية وصانع محتوى تعليمي">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --primary-dark: #3730a3;
+            --secondary-color: #fbbf24;
+            --secondary-dark: #f59e0b;
+            --text-color: #333;
+            --text-light: #6b7280;
+            --bg-color: #f0f9ff;
+            --bg-light: #f9fafb;
+            --white: #ffffff;
+            --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 25px 60px rgba(0, 0, 0, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+        
+        /* Language Switcher */
+        .lang-switcher {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid var(--secondary-color);
+        }
+        
+        .lang-switcher:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .lang-switcher .lang-icon {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+        
+        .lang-switcher .lang-text {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+        
+        /* Hero Section */
+        .hero-about {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 120px 20px 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-about::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.15) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .hero-about h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+            font-weight: 900;
+        }
+        
+        .hero-about .subtitle {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        /* Profile Section */
+        .profile-section {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            background: var(--white);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 60px;
+        }
+        
+        .profile-image {
+            text-align: center;
+        }
+        
+        .profile-image img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 8px solid var(--secondary-color);
+            box-shadow: var(--shadow-md);
+            object-fit: cover;
+        }
+        
+        .profile-info h2 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        
+        .profile-info p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+        
+        /* Quote Section */
+        .quote-section {
+            background: linear-gradient(135deg, #fef3c7 0%, var(--secondary-color) 100%);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quote-section::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            right: 30px;
+            font-size: 150px;
+            color: rgba(255, 255, 255, 0.3);
+            font-family: serif;
+        }
+        
+        .quote-section blockquote {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .quote-section cite {
+            display: block;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            font-style: normal;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .stat-card {
+            background: var(--white);
+            padding: 40px 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+        
+        /* Journey Section */
+        .journey-section {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            position: relative;
+            font-weight: 800;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--secondary-color);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 30px;
+            width: 45%;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            margin-right: auto;
+            margin-left: 55%;
+        }
+        
+        .timeline-item:nth-child(even) {
+            margin-left: auto;
+            margin-right: 55%;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            top: 40px;
+        }
+        
+        .timeline-item:nth-child(odd)::before {
+            left: -32px;
+        }
+        
+        .timeline-item:nth-child(even)::before {
+            right: -32px;
+        }
+        
+        .timeline-year {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .timeline-item h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Philosophy Section */
+        .philosophy-section {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 60px;
+        }
+        
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .philosophy-card {
+            padding: 30px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 2px solid #e0f2fe;
+            transition: transform 0.3s;
+        }
+        
+        .philosophy-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .philosophy-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .philosophy-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            padding: 80px 20px;
+            border-radius: 20px;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px 20px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .profile-section {
+                grid-template-columns: 1fr;
+                padding: 30px;
+            }
+            
+            .stats-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .philosophy-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                width: calc(100% - 50px);
+                margin-left: 50px !important;
+                margin-right: 0 !important;
+            }
+            
+            .timeline-item::before {
+                left: -32px !important;
+                right: auto !important;
+            }
+            
+            .hero-about h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-about {
+                padding: 80px 20px 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="lang-switcher" onclick="toggleLanguage()">
+        <i class="fas fa-language lang-icon"></i>
+        <span class="lang-text" id="langText">EN</span>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero-about">
+        <h1 data-ar="عنّي" data-en="About Me">عنّي</h1>
+        <p class="subtitle" data-ar="تعرف على رحلتي في تعليم اللغة الإنجليزية" data-en="Discover my journey in teaching English">تعرف على رحلتي في تعليم اللغة الإنجليزية</p>
+    </section>
+    
+    <div class="container">
+        <!-- Profile Section -->
+        <div class="profile-section">
+            <div class="profile-image">
+                <img src="https://via.placeholder.com/250x250/1e3a8a/fbbf24?text=Mr.+Rabie" alt="Tamer Rabie">
+            </div>
+            <div class="profile-info">
+                <h2 data-ar="تامر ربيع | Mr. Rabie" data-en="Tamer Rabie | Mr. Rabie">تامر ربيع | Mr. Rabie</h2>
+                <p data-ar="صانع محتوى تعليمي | معلم لغة إنجليزية" data-en="Educational Content Creator | English Teacher"><strong>صانع محتوى تعليمي | معلم لغة إنجليزية</strong></p>
+                <p data-ar="أهلاً بك في صفحتي الشخصية! أنا تامر ربيع، معلم لغة إنجليزية شغوف بتحويل طريقة تعلم الطلاب للغة الإنجليزية من مجرد حفظ قواعد وكلمات إلى رحلة ممتعة لاكتشاف ثقافة جديدة وتطوير طريقة التفكير." data-en="Welcome to my personal page! I'm Tamer Rabie, an English teacher passionate about transforming students' learning experience from memorizing rules and words to an enjoyable journey of discovering new cultures and developing new ways of thinking.">أهلاً بك في صفحتي الشخصية! أنا تامر ربيع، معلم لغة إنجليزية شغوف بتحويل طريقة تعلم الطلاب للغة الإنجليزية من مجرد حفظ قواعد وكلمات إلى رحلة ممتعة لاكتشاف ثقافة جديدة وتطوير طريقة التفكير.</p>
+                <p data-ar="من مسقط رأسي في أسوان الحبيبة، بدأت رحلتي في عالم التعليم بهدف واحد: جعل اللغة الإنجليزية متاحة وممتعة لكل طالب." data-en="From my beloved hometown of Aswan, I began my journey in education with one goal: making English accessible and enjoyable for every student.">من مسقط رأسي في <strong data-ar="أسوان الحبيبة" data-en="beloved Aswan">أسوان الحبيبة</strong>، بدأت رحلتي في عالم التعليم بهدف واحد: جعل اللغة الإنجليزية متاحة وممتعة لكل طالب.</p>
+                <p data-ar="أؤمن أن كل طالب يمتلك القدرة على التميز، وأن دور المعلم الحقيقي هو اكتشاف هذه القدرة وصقلها." data-en="I believe every student has the potential to excel, and the true role of a teacher is to discover and nurture this potential.">أؤمن أن كل طالب يمتلك القدرة على التميز، وأن دور المعلم الحقيقي هو اكتشاف هذه القدرة وصقلها.</p>
+            </div>
+        </div>
+        
+        <!-- Quote Section -->
+        <div class="quote-section">
+            <blockquote data-ar="اللغة الإنجليزية ليست مجرد لغة، بل طريقة تفكير" data-en="English is not just a language, it's a way of thinking">اللغة الإنجليزية ليست مجرد لغة، بل طريقة تفكير</blockquote>
+            <cite data-ar="- تامر ربيع" data-en="- Tamer Rabie">- تامر ربيع</cite>
+        </div>
+        
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-number">+500</div>
+                <div class="stat-label" data-ar="طالب" data-en="Students">طالب</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">+100</div>
+                <div class="stat-label" data-ar="فيديو تعليمي" data-en="Educational Videos">فيديو تعليمي</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">+3</div>
+                <div class="stat-label" data-ar="سنوات خبرة" data-en="Years of Experience">سنوات خبرة</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">+50</div>
+                <div class="stat-label" data-ar="ورشة عمل" data-en="Workshops">ورشة عمل</div>
+            </div>
+        </section>
+        
+        <!-- Journey Section -->
+        <section class="journey-section">
+            <h2 class="section-title" data-ar="رحلتي في التعليم" data-en="My Educational Journey">رحلتي في التعليم</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-year" data-ar="البداية" data-en="The Beginning">البداية</span>
+                    <h3 data-ar="🎓 اكتشاف شغف التعليم" data-en="🎓 Discovering Teaching Passion">🎓 اكتشاف شغف التعليم</h3>
+                    <p data-ar="بدأت رحلتي عندما اكتشفت أن تعليم الآخرين هو ما يجعلني سعيداً. بدأت بمساعدة زملائي في فهم اللغة الإنجليزية بأسلوب مبسط." data-en="My journey began when I discovered that teaching others is what makes me happy. I started by helping my classmates understand English in a simplified way.">بدأت رحلتي عندما اكتشفت أن تعليم الآخرين هو ما يجعلني سعيداً. بدأت بمساعدة زملائي في فهم اللغة الإنجليزية بأسلوب مبسط.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year" data-ar="التطور" data-en="Development">التطور</span>
+                    <h3 data-ar="📚 التخصص في المرحلة الإعدادية" data-en="📚 Specializing in Middle School">📚 التخصص في المرحلة الإعدادية</h3>
+                    <p data-ar="قررت التخصص في تعليم طلاب المرحلة الإعدادية لأن هذه المرحلة هي الأساس الذي يحدد مستقبل الطالب في اللغة الإنجليزية." data-en="I decided to specialize in teaching middle school students because this stage is the foundation that determines a student's future in English.">قررت التخصص في تعليم طلاب المرحلة الإعدادية لأن هذه المرحلة هي الأساس الذي يحدد مستقبل الطالب في اللغة الإنجليزية.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year" data-ar="التحول الرقمي" data-en="Digital Transformation">التحول الرقمي</span>
+                    <h3 data-ar="💻 إنشاء قناة English Learning Hub" data-en="💻 Creating English Learning Hub">💻 إنشاء قناة English Learning Hub</h3>
+                    <p data-ar="أطلقت قناتي التعليمية لتوصيل المحتوى التعليمي مجاناً لكل طالب في مصر والوطن العربي." data-en="I launched my educational channel to deliver free educational content to every student in Egypt and the Arab world.">أطلقت قناتي التعليمية لتوصيل المحتوى التعليمي مجاناً لكل طالب في مصر والوطن العربي.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year" data-ar="الحاضر" data-en="Present">الحاضر</span>
+                    <h3 data-ar="🚀 صانع محتوى تعليمي" data-en="🚀 Educational Content Creator">🚀 صانع محتوى تعليمي</h3>
+                    <p data-ar="الآن أقدم محتوى تعليمي متنوع يشمل فيديوهات، اختبارات تحديد مستوى، وألغاز أسبوعية لجعل التعلم ممتعاً." data-en="Now I offer diverse educational content including videos, level assessment tests, and weekly riddles to make learning enjoyable.">الآن أقدم محتوى تعليمي متنوع يشمل فيديوهات، اختبارات تحديد مستوى، وألغاز أسبوعية لجعل التعلم ممتعاً.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Philosophy Section -->
+        <section class="philosophy-section">
+            <h2 class="section-title" data-ar="فلسفتي في التعليم" data-en="My Teaching Philosophy">فلسفتي في التعليم</h2>
+            <div class="philosophy-grid">
+                <div class="philosophy-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3 data-ar="التعلم بالفهم لا الحفظ" data-en="Learning by Understanding, Not Memorizing">التعلم بالفهم لا الحفظ</h3>
+                    <p data-ar="أركز على فهم الطالب للمفاهيم بدلاً من حفظها، لأن الفهم يبقى والحفظ ينسى." data-en="I focus on students understanding concepts rather than memorizing them, because understanding lasts while memorization fades.">أركز على فهم الطالب للمفاهيم بدلاً من حفظها، لأن الفهم يبقى والحفظ ينسى.</p>
+                </div>
+                <div class="philosophy-card">
+                    <i class="fas fa-smile"></i>
+                    <h3 data-ar="المتعة في التعلم" data-en="Joy in Learning">المتعة في التعلم</h3>
+                    <p data-ar="عندما يستمتع الطالب بما يتعلمه، يصبح التعلم أسهل وأكثر فعالية." data-en="When students enjoy what they learn, learning becomes easier and more effective.">عندما يستمتع الطالب بما يتعلمه، يصبح التعلم أسهل وأكثر فعالية.</p>
+                </div>
+                <div class="philosophy-card">
+                    <i class="fas fa-heart"></i>
+                    <h3 data-ar="بناء الثقة" data-en="Building Confidence">بناء الثقة</h3>
+                    <p data-ar="أعمل على بناء ثقة الطالب بنفسه، لأن الثقة هي المفتاح الحقيقي للنجاح." data-en="I work on building students' self-confidence, because confidence is the true key to success.">أعمل على بناء ثقة الطالب بنفسه، لأن الثقة هي المفتاح الحقيقي للنجاح.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2 data-ar="هل أنت مستعد لبدء رحلتك؟" data-en="Are you ready to start your journey?">هل أنت مستعد لبدء رحلتك؟</h2>
+            <p data-ar="انضم إلى مئات الطلاب الذين غيروا مستقبلهم مع Mr. Rabie" data-en="Join hundreds of students who changed their future with Mr. Rabie">انضم إلى مئات الطلاب الذين غيروا مستقبلهم مع Mr. Rabie</p>
+            <a href="contact.html" class="cta-button" data-ar="ابدأ الآن" data-en="Start Now">ابدأ الآن</a>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <p data-ar="© 2026 <a href='index.html'>Mr. Rabie</a> - جميع الحقوق محفوظة | تم التصميم بـ ❤️ في أسوان" data-en="© 2026 <a href='index.html'>Mr. Rabie</a> - All Rights Reserved | Designed with ❤️ in Aswan">© 2026 <a href="index.html">Mr. Rabie</a> - جميع الحقوق محفوظة | تم التصميم بـ ❤️ في أسوان</p>
+    </div>
+    
+    <script>
+        // Language Toggle Function
+        let currentLang = localStorage.getItem('lang') || 'ar';
+        
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('lang', currentLang);
+            applyLanguage();
+        }
+        
+        function applyLanguage() {
+            const htmlRoot = document.getElementById('htmlRoot');
+            const langText = document.getElementById('langText');
+            
+            if (currentLang === 'en') {
+                htmlRoot.setAttribute('lang', 'en');
+                htmlRoot.setAttribute('dir', 'ltr');
+                langText.textContent = 'عربي';
+            } else {
+                htmlRoot.setAttribute('lang', 'ar');
+                htmlRoot.setAttribute('dir', 'rtl');
+                langText.textContent = 'EN';
+            }
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-ar]').forEach(element => {
+                const text = element.getAttribute(`data-${currentLang}`);
+                if (text) {
+                    element.innerHTML = text;
+                }
+            });
+        }
+        
+        // Initialize language on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            applyLanguage();
+        });
+    </script>
+</body>
+</html>
